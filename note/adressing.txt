@@ -1,0 +1,9 @@
+[idata] 直接寻址
+
+[BX] 寄存器间接寻址
+
+[BX+idata] 寄存器相对寻址
+
+[BX+SI] 基址变址寻址
+
+[BX+SI+idata] 相对基址变址寻址 ([BX+idata+SI]好理解一些)

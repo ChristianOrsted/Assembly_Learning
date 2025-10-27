@@ -1,0 +1,30 @@
+ASSUME CS:CODE
+CODE SEGMENT
+START:
+;安装程序
+    MOV AX, CS
+    MOV DS, AX
+    MOV SI, OFFSET SQR
+
+    MOV AX, 0
+    MOV ES, AX
+    MOV DI, 0200H
+    MOV CX, OFFSET SQREND - OFFSET SQR
+    CLD
+    REP MOVSB
+
+    MOV AX, 0
+    MOV ES, AX
+    MOV WORD PTR ES:[7CH*4], 200H
+    MOV WORD PTR ES:[7CH*4+2], 0000H
+    MOV AH, 4CH
+    INT 21H
+
+;程序本体 DS:[SI]
+SQR:
+    MUL AX ;DX, AX存放结果的高，低16位
+    IRET
+SQREND:
+    NOP
+CODE ENDS
+END START

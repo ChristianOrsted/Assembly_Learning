@@ -1,0 +1,15 @@
+ASSUME CS:CODE
+CODE SEGMENT
+START:
+    MOV AX, 0
+    MOV BX, 0
+    JMP FAR PTR S ;编译后的机器指令是需要跳转的地址而不是位移量
+    DB 256 DUP (0)
+S:
+    ADD AX, 1
+    INC AX
+
+    MOV AX, 4C00H
+    INT 21H
+CODE ENDS
+END START

@@ -1,0 +1,35 @@
+ASSUME CS:CODE
+CODE SEGMENT
+MY_ADD:
+    ADD AX, BX
+    RET
+
+MAIN:
+    MOV AX, 1111H
+    MOV BX, 2222H
+    CALL WORD PTR MY_ADD
+
+    MOV AX, 4C00H
+    INT 21h
+CODE ENDS
+END MAIN
+
+; 这个程序演示了如何使用CALL WORD PTR指令调用一个子程序
+; CALL WORD PTR指令用于调用远程子程序，不允许跨段调用
+; 相当于 PUSH IP  JMP WORD PTR MY_ADD
+
+
+ASSUME CS:CODE
+CODE SEGMENT
+MAIN:
+    MOV SP, 10H
+    MOV AX, 0123H
+    MOV DS:[0], AX ;                            IP    CS
+    MOV WORD PTR DS:[2], 0 ;此时内存中为DS:0000 23 01 00 00 00 00 00 00-00 00 00 00 00 00 00 00
+    CALL DWORD PTR DS:[0]
+CODE ENDS
+END MAIN
+
+; 这个程序演示了如何使用CALL DWORD PTR指令调用一个子程序
+; CALL DWORD PTR指令用于调用远程子程序，允许跨段调用
+; 执行后，(CS)=0, (IP)=0123H, (SP)=0CH

@@ -1,0 +1,18 @@
+ASSUME CS:CODE
+CODE SEGMENT
+MY_ADD:
+    ADD AX, BX
+    RET
+
+MAIN:
+    MOV AX, 1111H
+    MOV BX, 2222H
+    CALL FAR PTR MY_ADD
+    MOV AX, 4C00H
+    INT 21h
+CODE ENDS
+END MAIN
+
+; 这个程序演示了如何使用CALL FAR指令调用一个子程序
+; CALL FAR指令用于调用远程子程序，允许跨段调用
+; 相当于 PUSH CS  PUSH IP  JMP FAR PTR MY_ADD

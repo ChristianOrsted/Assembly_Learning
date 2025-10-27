@@ -1,0 +1,41 @@
+;双循环解决每个单词转换为大写的问题
+ASSUME CS:CODE, DS:DATA, SS:STACK
+DATA SEGMENT
+	DB 'ibm             '
+	DB 'dec             '
+	DB 'dos             '
+	DB 'vax             '
+DATA ENDS
+STACK SEGMENT
+	DW 0, 0, 0, 0, 0, 0, 0, 0
+STACK ENDS
+CODE SEGMENT
+START:
+	MOV AX, DATA
+	MOV DS, AX
+	
+	MOV AX, STACK
+	MOV SS, AX
+	MOV SP, 10H
+	
+	MOV BX, 0
+	MOV CX, 4
+S2:
+	PUSH CX
+	MOV SI, 0
+	MOV CX, 3
+S1:
+	MOV AL, [BX+SI]
+	AND AL, 11011111B
+	MOV [BX+SI], AL
+	INC SI
+	LOOP S1
+	
+	POP CX
+	ADD BX, 16
+	LOOP S2
+	
+	MOV AX, 4C00H
+	INT 21H
+CODE ENDS
+END START

@@ -1,0 +1,25 @@
+ASSUME CS:CODE, DS:DATA
+DATA SEGMENT
+	DB 'welcome to masm!'
+	DB '................'
+DATA ENDS
+CODE SEGMENT
+START:
+	MOV AX, DATA
+	MOV DS, AX
+	
+	MOV CX, 8
+	MOV BX, 0
+	MOV SI, 0
+	MOV DI, 16
+	
+S:
+	MOV AX, DS:[BX+SI]
+	MOV DS:[BX+DI], AX
+	ADD BX, 2
+	LOOP S
+	
+	MOV AX, 4C00H
+	INT 21H
+CODE ENDS
+END START

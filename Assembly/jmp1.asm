@@ -1,0 +1,73 @@
+ASSUME CS:CODE, DS:DATA
+DATA SEGMENT
+    DB 8, 11, 8, 1, 8, 5, 63, 38
+    DB 8 DUP (0)
+DATA ENDS
+CODE SEGMENT
+EQUAL:
+    PUSH CX
+    PUSH SI
+    PUSH DI
+    MOV SI, 0
+    MOV CX, 8
+LOOP1:
+    CMP BYTE PTR DS:[SI], 8
+    JNE NOT_EQUAL
+    INC BYTE PTR DS:[DI]
+NOT_EQUAL:
+    INC SI
+    LOOP LOOP1
+    POP DI
+    POP SI
+    POP CX
+    RET
+
+ABOVE:
+    PUSH CX
+    PUSH SI
+    PUSH DI
+    MOV SI, 0
+    MOV CX, 8
+LOOP2:
+    CMP BYTE PTR DS:[SI], 8
+    JNA NOT_ABOVE
+    INC BYTE PTR DS:[DI]
+NOT_ABOVE:
+    INC SI
+    LOOP LOOP2
+    POP DI
+    POP SI
+    POP CX
+    RET
+
+LESS:
+    PUSH CX
+    PUSH SI
+    PUSH DI
+    MOV SI, 0
+    MOV CX, 8
+LOOP3:
+    CMP BYTE PTR DS:[SI], 8
+    JNL NOT_LESS
+    INC BYTE PTR DS:[DI]
+NOT_LESS:
+    INC SI
+    LOOP LOOP3
+    POP DI
+    POP SI
+    POP CX
+    RET
+
+MAIN:
+    MOV AX, DATA
+    MOV DS, AX
+    MOV DI, 8
+    CALL EQUAL
+    INC DI
+    CALL ABOVE
+    INC DI
+    CALL LESS
+    MOV AH, 4CH
+    INT 21H
+CODE ENDS
+END MAIN

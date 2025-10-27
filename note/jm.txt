@@ -1,0 +1,39 @@
+根据单个标志位转移的指令
+指令        含义                    测试条件
+je/jz       相等/结果为0            ZF=1
+jne/jnz     不等/结果不为0          ZF=0
+js          结果为负                SF=1
+jns         结果非负                SF=0
+jo          结果溢出                OF=1
+jno         结果溢出                OF=0
+jp          奇偶位为1               PF=1
+jnp         奇偶位不为1             PF=0
+jb/jnae/jc  低于/不高于等于/有借位   CF=1
+jnb/jae/jnc 不低于/高于等于/无借位   CF=0
+
+根据无符号数比较结果进行转一的指令
+指令        含义                    测试条件
+jb/jnae/jc  低于/不高于等于/有借位   CF=1
+jnb/jae/jnc 不低于/高于等于/无借位   CF=0
+jna/jbe     不高于则转移            CF=1或ZF=1
+ja/jnbe     高于则转移              CF=0且ZF=1
+
+根据无符号数比较结果进行转一的指令
+指令        含义                    测试条件
+jl/jnge     小于则转移              SF=1且OF=1
+jnl/jge     不小于则转移            SF=0且OF-0
+jle/jng     小于等于则转移          SF=0或OF=1
+jnle/jg     不效益等于则转移        SF=1且OF=1
+
+j - Jump
+e - Equal
+n - Not
+b - Below
+a - Above
+L - less
+g - Greater
+s - Sign
+C - carry
+p - Parity
+o - Overflow
+z - Zero

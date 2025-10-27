@@ -1,0 +1,15 @@
+;将内存中某一段的内容复制到另一段
+ASSUME CS:CODE
+CODE SEGMENT
+S:
+    MOV AX, BX
+    MOV SI, OFFSET S
+    MOV DI, OFFSET S0
+
+    MOV AX, CS:[SI]
+    MOV CS:[DI], AX
+S0:
+    NOP
+    NOP
+CODE ENDS
+END

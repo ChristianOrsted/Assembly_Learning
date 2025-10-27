@@ -1,0 +1,42 @@
+AX ​Accumulator Register		累加器，用于算术运算、I/O操作等核心操作
+​BX	​Base Register				基址寄存器，常用于内存寻址（如 [BX]）
+​CX	​Counter Register			计数器，控制循环（如 LOOP）或字符串操作
+​DX	​Data Register				数据寄存器，用于I/O端口访问或大数运算辅助，默认DS为基段
+
+DS  Data Segment Register		数据基段寄存器
+
+SS  Stack Segment Register  	栈基段寄存器
+SP  Stack Pointer				栈偏移寄存器
+BP  Base Pointer Register		基址指针，默认BP为基段
+
+SI Source Index Register		读取源数据（如字符串复制、扫描）
+​DI	Destination Index Register	写入目标数据（如字符串存储）	
+
+正确:
+MOV AX, [BX]
+MOV AX, [BX+SI]
+MOV AX, [BX+DI]
+MOV AX, [BP]
+MOV AX, [BP+SI]
+MOV AX, [BP+DI]
+MOV AX, [SI]
+MOV AX, [DI]
+
+错误:
+MOV AX, [AX]
+MOV AX, [CX]
+MOV AX, [DX]
+MOV AX, [DS]
+MOV AX, [SI+DI]
+MOV AX, [BP+BX]
+
+WORD PTR 与 byte ptr
+MOV WORD PTR DS:[0], 1
+INC WORD PTR [BX]
+INC WORD PTR DS:[0]
+ADD WORD PTR [BX], 2
+
+MOV BYTE PTR DS:[0], 1
+INC BYTE PTR [BX]
+INC BYTE PTR DS:[0]
+ADD BYTE PTR [BX], 2

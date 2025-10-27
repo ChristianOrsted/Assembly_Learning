@@ -1,0 +1,18 @@
+ASSUME CS:CODE
+CODE SEGMENT
+START:
+    MOV AX, 2000H
+    MOV DS, AX
+    MOV BX, 0
+S:
+    MOV CX, [BX]
+    JCXZ OK ;保存的是位移量，而不是具体地址
+    INC BX
+    INC BX
+    JMP SHORT S
+OK:
+    MOV DX, BX
+    MOV AX, 4C00H
+    INT 21H
+CODE ENDS
+END START

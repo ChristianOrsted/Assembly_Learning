@@ -1,0 +1,14 @@
+;被除数在AX中，除数在8位内存或寄存器当中，商在AL中，余数在AH中
+;被除数在DX:AX中，除数在16位内存或寄存器中，商在AX中，余数在DX中
+ASSUME CS:CODE
+CODE SEGMENT
+START:
+	MOV DX, 0001H
+	MOV AX, 86A1H
+	MOV BX, 64H
+	DIV BX
+	
+	MOV AX, 4C00H
+	INT 21H
+CODE ENDS
+END START
